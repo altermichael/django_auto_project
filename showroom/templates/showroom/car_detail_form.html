@@ -1,0 +1,13 @@
+{% extends 'showroom/base.html' %}
+
+{% block content %}
+    <h2>Додати характеристики для авто</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Зберегти характеристики</button>
+    </form>
+
+    <br>
+    <a href="javascript:history.back()" class="close">Скасувати</a>
+{% endblock %}

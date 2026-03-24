@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Auto Shop</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <h1>Автосалон</h1>
+        <nav>
+            <a href="{% url 'car_list' %}">Головна</a>
+            <a href="{% url 'car_create' %}">Додати авто</a>
+        </nav>
+    </header>
+    <hr>
+
+    <main class="container">
+        {% block content %}
+        {% endblock %}
+    </main>
+</body>
+</html>

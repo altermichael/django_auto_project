@@ -1,0 +1,13 @@
+{% extends 'showroom/base.html' %}
+
+{% block content %}
+    <h2>Видалення автомобіля</h2>
+    <form method="post">
+        {% csrf_token %}
+        <p>Ви впевнені, що хочете видалити авто <strong>"{{ object.brand.name }} {{ object.car_model }}"</strong>?</p>
+        <button type="submit" class="delete_btn_conf">Так, видалити!</button>
+    </form>
+    
+    <br>
+    <a href="javascript:history.back()">Скасувати</a>
+{% endblock %}

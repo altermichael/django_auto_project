@@ -1,0 +1,28 @@
+{% extends 'showroom/base.html' %}
+
+{% block content %}
+    <h2>{{ car.brand.name }} {{ car.car_model }}</h2>
+    <p><strong>Рік випуску:</strong> {{ car.year }}</p>
+    <p><strong>Ціна:</strong> ${{ car.price }}</p>
+
+    <hr>
+    <h3>Характеристики:</h3>
+    <p><strong>Тип та об'єм двигуна:</strong> {{ car.detail.engine_type_volume }}</p>
+    <p><strong>Тип пального:</strong> {{ car.detail.fuel_type }}</p>
+    <p><strong>Кінські сили:</strong> {{ car.detail.horsepower }} к.с.</p>
+    <p><strong>Привід:</strong> {{ car.detail.drive_type }}</p>
+    <p><strong>Колір:</strong> {{ car.detail.color }}</p>
+    <p><strong>Пробіг:</strong> {{ car.detail.mileage }} км</p>
+    <p><strong>Комплектація:</strong> {{ car.detail.trim_levels }}</p>
+    <p><strong>Стан:</strong> {{ car.detail.condition }}</p>
+    <p><strong>Опис:</strong> {{ car.detail.description }}</p>
+
+    <br><br>
+    <div class="buttons_detail">
+        <a href="{% url 'car_update' car.id %}" class="edit_btn">Редагувати базу авто</a>
+        <a href="{% url 'car_delete' car.id %}" class="delete_btn">Видалити авто</a>
+    </div>
+    
+    <br>
+    <a href="{% url 'car_list' %}" class="back_btn">⬅Назад до списку</a>
+{% endblock %}
